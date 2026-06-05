@@ -113,6 +113,10 @@ body {
   }
 }
 
+@media (max-width: 600px) {
+  .hero { padding: 7rem 1.25rem 4rem; }
+}
+
 .module-card {
   background: var(--card);
   border: 1px solid var(--card-border);
@@ -133,7 +137,7 @@ body {
 }
 
 .badge {
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -178,7 +182,6 @@ body {
   border: none;
   transition: background 0.15s;
   text-align: center;
-  margin-top: auto;
   font-family: var(--font);
 }
 
