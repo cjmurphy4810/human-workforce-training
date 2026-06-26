@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Podcasts | Human Workforce Learning Finder</title>
+  <meta name="description" content="Browse all Human Workforce podcast episodes on AI, leadership, risk, and workforce transformation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./learn.css">
+</head>
+<body>
+  <div id="nav-root"></div>
+  <main>
+    <section class="learn-section">
+      <div style="margin-bottom:1.5rem">
+        <p class="learn-eyebrow" style="margin-bottom:0.5rem">Podcast Episodes</p>
+        <h1 style="font-size:1.75rem;font-weight:700;margin-bottom:0.5rem">All Episodes</h1>
+        <p style="color:var(--muted);font-size:0.9rem" id="ep-count">Loading…</p>
+      </div>
+
+      <div class="filter-panel">
+        <div class="filter-group">
+          <span class="filter-label">Topic</span>
+          <div class="filter-chips" id="topic-filters"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Role</span>
+          <div class="filter-chips" id="role-filters"></div>
+        </div>
+      </div>
+
+      <div class="learn-grid" id="episodes-grid"></div>
+      <div class="empty-state" id="empty-state" style="display:none">
+        <p>No episodes match your filters. Try clearing a filter.</p>
+      </div>
+    </section>
+  </main>
+  <div id="footer-root"></div>
+
+  <script type="module">
+    import { loadData } from './js/data.js';
+    import { renderNav, renderFooter, renderEpisodeCard } from './js/render.js';
+    import { query } from './js/search.js';
+
+    document.getElementById('nav-root').innerHTML    = renderNav('podcasts');
+    document.getElementById('footer-root').innerHTML = renderFooter();
+
+    const ROLES = ['All', 'Individual', 'Manager', 'Executive'];
+    const FEATURED_TOPICS = [
+      'Agentic AI', 'Automation', 'Business Continuity', 'Cybersecurity',
+      'Future of Work', 'Governance', 'Human Skills', 'Leadership',
+      'Risk Management', 'Enterprise Transformation'
+    ];
+
+    const data = await loadData();
+    const countEl = document.getElementById('ep-count');
+    const gridEl  = document.getElementById('episodes-grid');
+    const emptyEl = document.getElementById('empty-state');
+
+    let activeTopic = null;
+    let activeRole  = 'all';
+
+    // Build topic filter chips
+    const topicWrap = document.getElementById('topic-filters');
+    topicWrap.innerHTML = FEATURED_TOPICS.map(name => {
+      const topic = data.topics.find(t => t.name === name);
+      if (!topic) return '';
+      return `<button class="filter-chip" data-topic="${name}">${name}</button>`;
+    }).join('');
+
+    // Build role filter chips
+    document.getElementById('role-filters').innerHTML = ROLES.map((r, i) =>
+      `<button class="filter-chip${i === 0 ? ' filter-chip--active' : ''}" data-role="${r.toLowerCase()}">${r}</button>`
+    ).join('');
+
+    function render() {
+      const results  = query('', { format: 'episode', topic: activeTopic, role: activeRole }, data);
+      const episodes = results.map(r => r.item);
+      countEl.textContent = `${episodes.length} episode${episodes.length !== 1 ? 's' : ''}`;
+      if (episodes.length === 0) {
+        gridEl.innerHTML = '';
+        emptyEl.style.display = 'block';
+      } else {
+        gridEl.innerHTML = episodes.map(renderEpisodeCard).join('');
+        emptyEl.style.display = 'none';
+      }
+    }
+
+    topicWrap.addEventListener('click', e => {
+      const btn = e.target.closest('[data-topic]');
+      if (!btn) return;
+      const name = btn.dataset.topic;
+      activeTopic = activeTopic === name ? null : name;
+      topicWrap.querySelectorAll('.filter-chip').forEach(b =>
+        b.classList.toggle('filter-chip--active', b.dataset.topic === activeTopic));
+      render();
+    });
+
+    document.getElementById('role-filters').addEventListener('click', e => {
+      const btn = e.target.closest('[data-role]');
+      if (!btn) return;
+      activeRole = btn.dataset.role;
+      document.querySelectorAll('[data-role]').forEach(b =>
+        b.classList.toggle('filter-chip--active', b.dataset.role === activeRole));
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

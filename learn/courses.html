@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses | Human Workforce Learning Finder</title>
+  <meta name="description" content="Interactive Human Workforce training modules for AI, governance, cybersecurity, and career resilience." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./learn.css">
+</head>
+<body>
+  <div id="nav-root"></div>
+  <main>
+    <section class="learn-section">
+      <div style="margin-bottom:2rem">
+        <p class="learn-eyebrow" style="margin-bottom:0.5rem">Human Workforce Courses</p>
+        <h1 style="font-size:1.75rem;font-weight:700;margin-bottom:0.5rem">Courses</h1>
+        <p style="color:var(--muted);font-size:0.9rem">Interactive training modules for AI, governance, cybersecurity, and career resilience.</p>
+      </div>
+      <div class="learn-grid" id="courses-grid"></div>
+    </section>
+  </main>
+  <div id="footer-root"></div>
+
+  <script type="module">
+    import { loadData } from './js/data.js';
+    import { renderNav, renderFooter, renderCourseCard } from './js/render.js';
+    document.getElementById('nav-root').innerHTML    = renderNav('courses');
+    document.getElementById('footer-root').innerHTML = renderFooter();
+    const data = await loadData();
+    document.getElementById('courses-grid').innerHTML = data.courses.map(renderCourseCard).join('');
+  </script>
+</body>
+</html>

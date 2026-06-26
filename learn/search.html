@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search | Human Workforce Learning Finder</title>
+  <meta name="description" content="Search Human Workforce episodes, books, and courses by topic, role, and format." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./learn.css">
+</head>
+<body>
+  <div id="nav-root"></div>
+  <main>
+    <section class="learn-section">
+      <div style="margin-bottom:1.5rem">
+        <form class="learn-search-wrap" id="search-form" style="max-width:100%">
+          <svg class="learn-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="search-input" class="learn-search-input"
+                 placeholder="Search episodes, books, courses…" autocomplete="off" />
+        </form>
+      </div>
+
+      <div class="filter-panel">
+        <div class="filter-group">
+          <span class="filter-label">Topic</span>
+          <div class="filter-chips" id="topic-filters"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Role</span>
+          <div class="filter-chips" id="role-filters"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Format</span>
+          <div class="filter-chips" id="format-filters"></div>
+        </div>
+      </div>
+
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem" id="result-count"></p>
+      <div class="result-list" id="result-list"></div>
+      <div class="empty-state" id="empty-state" style="display:none">
+        <p id="empty-msg">Enter a search term or select a filter to browse content.</p>
+      </div>
+    </section>
+  </main>
+  <div id="footer-root"></div>
+
+  <script type="module">
+    import { loadData } from './js/data.js';
+    import { renderNav, renderFooter, renderSearchResult } from './js/render.js';
+    import { query } from './js/search.js';
+
+    document.getElementById('nav-root').innerHTML    = renderNav('search');
+    document.getElementById('footer-root').innerHTML = renderFooter();
+
+    const TOPIC_NAMES = [
+      'Agentic AI', 'Automation', 'Business Continuity', 'Cybersecurity',
+      'Future of Work', 'Governance', 'Human Skills', 'Leadership',
+      'Risk Management', 'Enterprise Transformation'
+    ];
+    const ROLES   = ['All', 'Individual', 'Manager', 'Executive'];
+    const FORMATS = ['All', 'Episodes', 'Books', 'Courses'];
+    const FORMAT_MAP = { all: 'all', episodes: 'episode', books: 'book', courses: 'course' };
+
+    const data = await loadData();
+
+    document.getElementById('topic-filters').innerHTML =
+      TOPIC_NAMES.map(n => `<button class="filter-chip" data-topic="${n}">${n}</button>`).join('');
+    document.getElementById('role-filters').innerHTML =
+      ROLES.map((r, i) => `<button class="filter-chip${i === 0 ? ' filter-chip--active' : ''}" data-role="${r.toLowerCase()}">${r}</button>`).join('');
+    document.getElementById('format-filters').innerHTML =
+      FORMATS.map((f, i) => `<button class="filter-chip${i === 0 ? ' filter-chip--active' : ''}" data-format="${f.toLowerCase()}">${f}</button>`).join('');
+
+    let filters = { topic: null, role: 'all', format: 'all' };
+
+    function runSearch() {
+      const text    = document.getElementById('search-input').value.trim();
+      const countEl = document.getElementById('result-count');
+      const listEl  = document.getElementById('result-list');
+      const emptyEl = document.getElementById('empty-state');
+      const msgEl   = document.getElementById('empty-msg');
+
+      if (!text && !filters.topic && filters.role === 'all' && filters.format === 'all') {
+        listEl.innerHTML = '';
+        countEl.textContent = '';
+        emptyEl.style.display = 'block';
+        msgEl.textContent = 'Enter a search term or select a filter to browse content.';
+        return;
+      }
+
+      const fmt     = FORMAT_MAP[filters.format] || 'all';
+      const results = query(text, { ...filters, format: fmt }, data);
+      countEl.textContent = `${results.length} result${results.length !== 1 ? 's' : ''}${text ? ` for "${text}"` : ''}`;
+
+      if (results.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.style.display = 'block';
+        msgEl.textContent = text
+          ? `No results for "${text}" — try broader terms or clear a filter.`
+          : 'No content matches the selected filters.';
+      } else {
+        listEl.innerHTML = results.map(renderSearchResult).join('');
+        emptyEl.style.display = 'none';
+      }
+    }
+
+    document.getElementById('search-input').addEventListener('input', runSearch);
+    document.getElementById('search-form').addEventListener('submit', e => e.preventDefault());
+
+    document.getElementById('topic-filters').addEventListener('click', e => {
+      const btn = e.target.closest('[data-topic]');
+      if (!btn) return;
+      const name = btn.dataset.topic;
+      filters.topic = filters.topic === name ? null : name;
+      document.querySelectorAll('[data-topic]').forEach(b =>
+        b.classList.toggle('filter-chip--active', b.dataset.topic === filters.topic));
+      runSearch();
+    });
+
+    document.getElementById('role-filters').addEventListener('click', e => {
+      const btn = e.target.closest('[data-role]');
+      if (!btn) return;
+      filters.role = btn.dataset.role;
+      document.querySelectorAll('[data-role]').forEach(b =>
+        b.classList.toggle('filter-chip--active', b.dataset.role === filters.role));
+      runSearch();
+    });
+
+    document.getElementById('format-filters').addEventListener('click', e => {
+      const btn = e.target.closest('[data-format]');
+      if (!btn) return;
+      filters.format = btn.dataset.format;
+      document.querySelectorAll('[data-format]').forEach(b =>
+        b.classList.toggle('filter-chip--active', b.dataset.format === filters.format));
+      runSearch();
+    });
+
+    // Hydrate from ?q= param (from home page search bar)
+    const q = new URLSearchParams(window.location.search).get('q') || '';
+    if (q) {
+      document.getElementById('search-input').value = q;
+      runSearch();
+    } else {
+      document.getElementById('empty-state').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

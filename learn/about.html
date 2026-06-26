@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Human Workforce Learning Finder</title>
+  <meta name="description" content="About the Human Workforce Learning Finder — free content on AI, work, leadership, and workforce transformation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./learn.css">
+</head>
+<body>
+  <div id="nav-root"></div>
+  <main>
+    <section class="learn-section" style="max-width:760px">
+      <p class="learn-eyebrow" style="margin-bottom:1rem">About</p>
+      <h1 style="font-size:1.75rem;font-weight:700;margin-bottom:1.5rem">Human Workforce Learning Finder</h1>
+
+      <div style="display:flex;flex-direction:column;gap:1.5rem;color:var(--muted);font-size:0.95rem;line-height:1.75">
+        <p>
+          <strong style="color:var(--text)">The Human Workforce</strong> produces free content on AI, work,
+          leadership, risk, automation, and workforce transformation — through podcasts, books, and
+          interactive training modules.
+        </p>
+        <p>
+          The Learning Finder exists to help professionals answer one question:
+          <em style="color:var(--text)">"What should I watch, read, or learn next?"</em>
+          Instead of scrolling through a full episode backlog, you can search by topic, browse by
+          learning path, or filter by role to find the content most relevant to where you are and
+          what you need.
+        </p>
+        <p>
+          All content here is free to browse. Episodes link directly to YouTube. Books are Human
+          Workforce audiobooks available through the podcast feed. Courses range from live interactive
+          tools to modules currently in development.
+        </p>
+        <p>
+          The Learning Finder is organized around the topics The Human Workforce covers most deeply:
+          agentic AI and automation, governance and compliance, cybersecurity, risk management,
+          business continuity, leadership, career resilience, and the future of work.
+        </p>
+        <div style="margin-top:1rem;display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="https://www.youtube.com/@TheHumanWorkforce" class="btn btn--primary"
+             target="_blank" rel="noopener">Watch on YouTube →</a>
+          <a href="https://thehumanworkforce.com" class="btn btn--ghost"
+             target="_blank" rel="noopener">thehumanworkforce.com →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="footer-root"></div>
+
+  <script type="module">
+    import { renderNav, renderFooter } from './js/render.js';
+    document.getElementById('nav-root').innerHTML    = renderNav('about');
+    document.getElementById('footer-root').innerHTML = renderFooter();
+  </script>
+</body>
+</html>

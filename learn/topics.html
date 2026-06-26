@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Topics | Human Workforce Learning Finder</title>
+  <meta name="description" content="Browse Human Workforce learning content by topic — AI, leadership, cybersecurity, risk, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./learn.css">
+</head>
+<body>
+  <div id="nav-root"></div>
+  <main>
+    <!-- List view -->
+    <section class="learn-section" id="list-view">
+      <div style="margin-bottom:2rem">
+        <p class="learn-eyebrow" style="margin-bottom:0.5rem">Browse by Topic</p>
+        <h1 style="font-size:1.75rem;font-weight:700">Topics</h1>
+      </div>
+      <div class="learn-grid" id="topics-grid"></div>
+    </section>
+
+    <!-- Detail view -->
+    <section class="learn-section" id="detail-view" style="display:none">
+      <a href="./topics.html" class="detail-back">← All Topics</a>
+      <div class="detail-header" style="margin-bottom:1.5rem">
+        <h1 class="detail-title" id="detail-title"></h1>
+        <p class="detail-subtitle" id="detail-desc"></p>
+      </div>
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem" id="detail-count"></p>
+      <div class="learn-grid" id="detail-episodes"></div>
+    </section>
+  </main>
+  <div id="footer-root"></div>
+
+  <script type="module">
+    import { loadData } from './js/data.js';
+    import { renderNav, renderFooter, renderTopicCard, renderEpisodeCard } from './js/render.js';
+
+    document.getElementById('nav-root').innerHTML    = renderNav('topics');
+    document.getElementById('footer-root').innerHTML = renderFooter();
+
+    const FEATURED_TOPIC_NAMES = [
+      'Agentic AI', 'Automation', 'Business Continuity', 'Cybersecurity',
+      'Future of Work', 'Generative AI', 'Governance', 'Human Skills',
+      'Leadership', 'Risk Management', 'Enterprise Transformation', 'Organizational Design'
+    ];
+
+    const data    = await loadData();
+    const params  = new URLSearchParams(window.location.search);
+    const topicId = params.get('id');
+
+    if (topicId) {
+      const topic = data.topics.find(t => t.id === topicId);
+      if (topic) {
+        document.getElementById('list-view').style.display   = 'none';
+        document.getElementById('detail-view').style.display = 'block';
+        document.getElementById('detail-title').textContent  = topic.name;
+        document.getElementById('detail-desc').textContent   = topic.description || '';
+        document.title = `${topic.name} | Topics | Human Workforce Learning Finder`;
+
+        const episodes = topic.episodeIds
+          .map(id => data.episodes.find(e => e.id === id))
+          .filter(Boolean);
+        document.getElementById('detail-count').textContent =
+          `${episodes.length} episode${episodes.length !== 1 ? 's' : ''}`;
+        document.getElementById('detail-episodes').innerHTML = episodes.map(renderEpisodeCard).join('');
+      }
+    } else {
+      // Featured 12 first, then the remaining 5
+      const featured = FEATURED_TOPIC_NAMES
+        .map(n => data.topics.find(t => t.name === n)).filter(Boolean);
+      const rest = data.topics.filter(t => !FEATURED_TOPIC_NAMES.includes(t.name));
+      document.getElementById('topics-grid').innerHTML =
+        [...featured, ...rest].map(renderTopicCard).join('');
+    }
+  </script>
+</body>
+</html>

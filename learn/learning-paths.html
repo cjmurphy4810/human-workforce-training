@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning Paths | Human Workforce Learning Finder</title>
+  <meta name="description" content="Curated learning paths for AI, leadership, career protection, governance, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./learn.css">
+</head>
+<body>
+  <div id="nav-root"></div>
+  <main>
+    <!-- List view -->
+    <section class="learn-section" id="list-view">
+      <div style="margin-bottom:2rem">
+        <p class="learn-eyebrow" style="margin-bottom:0.5rem">Guided Learning</p>
+        <h1 style="font-size:1.75rem;font-weight:700;margin-bottom:0.5rem">Learning Paths</h1>
+        <p style="color:var(--muted);font-size:0.9rem">Curated sequences of episodes, books, and courses for specific roles and goals.</p>
+      </div>
+      <div class="learn-grid learn-grid--2" id="paths-grid"></div>
+    </section>
+
+    <!-- Detail view -->
+    <section class="learn-section" id="detail-view" style="display:none">
+      <a href="./learning-paths.html" class="detail-back">← All Learning Paths</a>
+      <div style="margin-bottom:2rem">
+        <h1 class="detail-title" id="detail-title"></h1>
+        <p id="detail-audience" style="font-size:0.88rem;color:var(--accent);margin-top:0.4rem"></p>
+        <p class="detail-subtitle" id="detail-desc" style="margin-top:0.6rem"></p>
+      </div>
+
+      <div class="detail-grid">
+        <div>
+          <p class="detail-section-title">What You'll Learn</p>
+          <ul class="objectives-list" id="detail-objectives" style="margin-bottom:2rem"></ul>
+
+          <p class="detail-section-title">Episode Sequence</p>
+          <ol class="step-list" id="detail-steps"></ol>
+
+          <div style="margin-top:2rem">
+            <p class="detail-section-title">Final Takeaway</p>
+            <div class="takeaway" id="detail-takeaway"></div>
+          </div>
+        </div>
+
+        <div>
+          <p class="detail-section-title">Books</p>
+          <div class="sidebar-list" id="detail-books" style="margin-bottom:2rem"></div>
+
+          <p class="detail-section-title">Courses</p>
+          <div class="sidebar-list" id="detail-courses"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="footer-root"></div>
+
+  <script type="module">
+    import { loadData } from './js/data.js';
+    import { renderNav, renderFooter, renderPathCard } from './js/render.js';
+
+    document.getElementById('nav-root').innerHTML    = renderNav('learning-paths');
+    document.getElementById('footer-root').innerHTML = renderFooter();
+
+    const data   = await loadData();
+    const params = new URLSearchParams(window.location.search);
+    const pathId = params.get('id');
+
+    if (pathId) {
+      const path = data.learningPaths.find(p => p.id === pathId);
+      if (path) {
+        document.getElementById('list-view').style.display   = 'none';
+        document.getElementById('detail-view').style.display = 'block';
+        document.title = `${path.title} | Learning Paths | Human Workforce Learning Finder`;
+
+        document.getElementById('detail-title').textContent    = path.title;
+        document.getElementById('detail-audience').textContent = `For: ${path.audience}`;
+        document.getElementById('detail-desc').textContent     = path.description;
+        document.getElementById('detail-takeaway').textContent = path.finalTakeaway;
+
+        document.getElementById('detail-objectives').innerHTML =
+          path.learningObjectives.map(o => `<li>${o}</li>`).join('');
+
+        const episodes = path.episodeIds
+          .map(id => data.episodes.find(e => e.id === id)).filter(Boolean);
+        document.getElementById('detail-steps').innerHTML = episodes.map((ep, i) => `
+          <li class="step-item">
+            <div class="step-num">${i + 1}</div>
+            <div class="step-body">
+              <p class="step-title">${ep.title}</p>
+              <p class="step-topics">${ep.topics.slice(0, 2).join(' · ')}</p>
+              <a href="${ep.youtubeUrl}" class="btn btn--primary" target="_blank" rel="noopener"
+                 style="margin-top:0.5rem;font-size:0.78rem;padding:0.4rem 0.8rem">Watch →</a>
+            </div>
+          </li>`).join('');
+
+        const books = path.bookIds
+          .map(id => data.books.find(b => b.id === id)).filter(Boolean);
+        document.getElementById('detail-books').innerHTML = books.length
+          ? books.map(b => `
+              <a href="https://www.google.com/search?q=${encodeURIComponent(b.title + ' book')}"
+                 class="sidebar-item" target="_blank" rel="noopener">📖 ${b.title}</a>`).join('')
+          : '<p style="font-size:0.82rem;color:var(--muted)">No books for this path yet.</p>';
+
+        const courses = path.courseIds
+          .map(id => data.courses.find(c => c.id === id)).filter(Boolean);
+        document.getElementById('detail-courses').innerHTML = courses.length
+          ? courses.map(c => {
+              const href = c.status === 'live' && c.url ? c.url : '#';
+              const dimmed = c.status !== 'live' ? 'opacity:0.6;cursor:default;pointer-events:none' : '';
+              const label  = c.status !== 'live' ? ` <span style="font-size:0.7rem;color:var(--muted)">(coming soon)</span>` : '';
+              return `<a href="${href}" class="sidebar-item" target="_blank" rel="noopener" style="${dimmed}">🎓 ${c.title}${label}</a>`;
+            }).join('')
+          : '<p style="font-size:0.82rem;color:var(--muted)">No courses for this path yet.</p>';
+      }
+    } else {
+      document.getElementById('paths-grid').innerHTML =
+        data.learningPaths.map(renderPathCard).join('');
+    }
+  </script>
+</body>
+</html>
