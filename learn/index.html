@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning Finder | The Human Workforce</title>
+  <meta name="description" content="Find free Human Workforce learning content on AI, work, leadership, risk, and automation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./learn.css">
+</head>
+<body>
+  <div id="nav-root"></div>
+  <main>
+    <section class="learn-hero">
+      <p class="learn-eyebrow">Human Workforce Learning Finder</p>
+      <h1>Find free Human Workforce learning content on AI, work, leadership, risk, and automation.</h1>
+      <p>Search podcasts, books, and courses to find the best Human Workforce episodes and resources for what you want to learn.</p>
+      <form class="learn-search-wrap" action="./search.html" method="get">
+        <svg class="learn-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" name="q" class="learn-search-input"
+               placeholder="Search episodes, books, courses…" autocomplete="off" />
+      </form>
+    </section>
+
+    <section class="learn-section">
+      <div class="learn-section-header">
+        <h2 class="learn-section-title">Featured Learning Paths</h2>
+        <a href="./learning-paths.html" class="learn-see-all">See all →</a>
+      </div>
+      <div class="learn-grid learn-grid--2" id="featured-paths"></div>
+    </section>
+
+    <section class="learn-section" style="padding-top:0">
+      <div class="learn-section-header">
+        <h2 class="learn-section-title">Browse by Topic</h2>
+        <a href="./topics.html" class="learn-see-all">See all →</a>
+      </div>
+      <div class="learn-grid learn-grid--4" id="featured-topics"></div>
+    </section>
+
+    <section class="learn-section" style="padding-top:0">
+      <div class="learn-section-header">
+        <h2 class="learn-section-title">Featured Episodes</h2>
+        <a href="./podcasts.html" class="learn-see-all">See all →</a>
+      </div>
+      <div class="learn-grid" id="featured-episodes"></div>
+    </section>
+
+    <section class="learn-section" style="padding-top:0; text-align:center; padding-bottom:4rem">
+      <a href="https://www.youtube.com/@TheHumanWorkforce" class="btn btn--ghost"
+         target="_blank" rel="noopener" style="font-size:0.9rem;padding:0.75rem 1.5rem">
+        Watch on YouTube →
+      </a>
+    </section>
+  </main>
+  <div id="footer-root"></div>
+
+  <script type="module">
+    import { loadData } from './js/data.js';
+    import { renderNav, renderFooter, renderEpisodeCard, renderTopicCard, renderPathCard } from './js/render.js';
+
+    document.getElementById('nav-root').innerHTML    = renderNav('home');
+    document.getElementById('footer-root').innerHTML = renderFooter();
+
+    const FEATURED_PATH_IDS    = ['start-here', 'ai-for-executives', 'career-protection'];
+    const FEATURED_TOPIC_NAMES = ['Agentic AI', 'Leadership', 'Cybersecurity', 'Future of Work',
+                                   'Governance', 'Automation', 'Risk Management', 'Business Continuity'];
+    const FEATURED_EP_IDS      = ['001', '005', '009', '015', '054', '067'];
+
+    const data = await loadData();
+
+    document.getElementById('featured-paths').innerHTML =
+      FEATURED_PATH_IDS.map(id => data.learningPaths.find(p => p.id === id))
+        .filter(Boolean).map(renderPathCard).join('');
+
+    document.getElementById('featured-topics').innerHTML =
+      FEATURED_TOPIC_NAMES.map(n => data.topics.find(t => t.name === n))
+        .filter(Boolean).map(renderTopicCard).join('');
+
+    document.getElementById('featured-episodes').innerHTML =
+      FEATURED_EP_IDS.map(id => data.episodes.find(e => e.id === id))
+        .filter(Boolean).map(renderEpisodeCard).join('');
+  </script>
+</body>
+</html>
