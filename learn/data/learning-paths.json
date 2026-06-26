@@ -1,0 +1,122 @@
+[
+  {
+    "id": "start-here",
+    "title": "Start Here: AI and Work",
+    "description": "The essential starting point for anyone new to AI's impact on work. No technical background needed.",
+    "audience": "Professionals at any level who are new to AI at work",
+    "learningObjectives": [
+      "Understand how AI is changing the nature of work",
+      "Reframe AI as an amplifier rather than a replacement",
+      "Identify your first steps toward AI fluency"
+    ],
+    "episodeIds": ["001", "008", "054", "067"],
+    "bookIds": ["b004"],
+    "courseIds": ["c005"],
+    "finalTakeaway": "AI is not the end of your career. It's the beginning of a new chapter — if you choose to engage rather than avoid."
+  },
+  {
+    "id": "ai-for-managers",
+    "title": "AI for Managers",
+    "description": "Built for people managers navigating AI adoption on their teams. Covers practical leadership skills for the AI transition.",
+    "audience": "Team leads, managers, and people leaders",
+    "learningObjectives": [
+      "Lead a team through AI adoption without losing trust",
+      "Identify which tasks to automate versus protect",
+      "Build a hybrid human-AI workflow"
+    ],
+    "episodeIds": ["005", "013", "064", "074", "075"],
+    "bookIds": ["b002"],
+    "courseIds": ["c002"],
+    "finalTakeaway": "The best AI managers don't replace judgment with automation — they define where human judgment is non-negotiable."
+  },
+  {
+    "id": "ai-for-executives",
+    "title": "AI for Executives",
+    "description": "Strategic perspective on AI adoption, governance, and workforce transformation for senior leaders.",
+    "audience": "C-suite executives and senior leaders",
+    "learningObjectives": [
+      "Understand the strategic risk of moving too fast or too slow on AI",
+      "Build an AI governance posture that scales",
+      "Communicate the AI transition to your workforce"
+    ],
+    "episodeIds": ["009", "015", "022", "045", "082"],
+    "bookIds": ["b002"],
+    "courseIds": ["c004"],
+    "finalTakeaway": "AI governance is not an IT problem. It's a leadership problem. The organizations that get it right will define the next decade."
+  },
+  {
+    "id": "career-protection",
+    "title": "Career Protection in the AI Era",
+    "description": "Practical guidance for professionals who want to protect and future-proof their careers from AI disruption.",
+    "audience": "Individual contributors concerned about job security and career longevity",
+    "learningObjectives": [
+      "Identify which of your skills are most at risk from automation",
+      "Build a personal AI leverage stack",
+      "Position yourself as an AI supervisor, not a competitor"
+    ],
+    "episodeIds": ["001", "007", "038", "056", "067", "081"],
+    "bookIds": ["b004", "b003"],
+    "courseIds": ["c005"],
+    "finalTakeaway": "The workers who thrive won't compete against AI. They'll learn to supervise it — turning years of judgment into a new kind of leverage."
+  },
+  {
+    "id": "ai-governance-basics",
+    "title": "AI Governance Basics",
+    "description": "The foundations of responsible AI deployment — frameworks, risks, and organizational structures for governing AI systems.",
+    "audience": "Risk managers, compliance officers, and governance professionals",
+    "learningObjectives": [
+      "Understand the major AI governance frameworks",
+      "Identify key risks in enterprise AI deployment",
+      "Design a basic AI governance structure"
+    ],
+    "episodeIds": ["015", "027", "037", "059", "082"],
+    "bookIds": ["b001"],
+    "courseIds": ["c001", "c004"],
+    "finalTakeaway": "Good AI governance is not about slowing down — it's about building the trust that lets you move faster, with confidence."
+  },
+  {
+    "id": "tech-risk-resilience",
+    "title": "Technology Risk and Resilience",
+    "description": "Understanding and managing technology risk in an AI-accelerated environment where failure modes are new and fast-moving.",
+    "audience": "Risk managers, CISOs, and technology leaders",
+    "learningObjectives": [
+      "Identify emerging AI-era technology risks",
+      "Build resilience strategies for AI-dependent systems",
+      "Understand the intersection of AI and operational risk"
+    ],
+    "episodeIds": ["011", "019", "043", "060", "076", "082"],
+    "bookIds": ["b001"],
+    "courseIds": ["c003", "c004"],
+    "finalTakeaway": "Technology resilience in the AI era means designing for failure you can't predict — and recovering faster than your competitors."
+  },
+  {
+    "id": "business-continuity",
+    "title": "Business Continuity and Operational Resilience",
+    "description": "How organizations maintain continuity and resilience as AI disrupts traditional operating models and introduces new dependencies.",
+    "audience": "Business continuity managers, COOs, and operational leaders",
+    "learningObjectives": [
+      "Adapt BCP frameworks for AI-era disruptions",
+      "Identify single points of failure in AI-dependent operations",
+      "Build recovery plans for AI system failures"
+    ],
+    "episodeIds": ["019", "022", "043", "060", "077", "078"],
+    "bookIds": [],
+    "courseIds": ["c004"],
+    "finalTakeaway": "The question is not if your AI systems will fail — it's whether your organization knows how to respond when they do."
+  },
+  {
+    "id": "agentic-ai",
+    "title": "Agentic AI and Automation",
+    "description": "Deep dive into autonomous AI agents — what they can do, where they fail, and how to govern them in enterprise settings.",
+    "audience": "Technology leaders, architects, and advanced practitioners",
+    "learningObjectives": [
+      "Understand how agentic AI systems differ from chatbots",
+      "Identify the risks of agent washing and legacy system incompatibility",
+      "Design human-in-the-loop governance for autonomous systems"
+    ],
+    "episodeIds": ["005", "024", "025", "026", "051", "052", "053", "074"],
+    "bookIds": ["b001"],
+    "courseIds": ["c002"],
+    "finalTakeaway": "Agentic AI is not magic — it's a tool that amplifies both your best decisions and your worst ones. Design the governance first."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "c001",
+    "title": "AIGP Slide Narrator & Training Coach",
+    "description": "Teleprompter, narration planner, and training coach for AIGP certification. Includes HD text-to-speech rehearsal powered by Google Gemini.",
+    "topics": ["Governance", "Compliance"],
+    "roles": ["individual", "manager"],
+    "difficulty": "Intermediate",
+    "estimatedTime": "Self-paced",
+    "relatedEpisodes": ["037"],
+    "relatedBooks": [],
+    "status": "live",
+    "url": "https://aigp-slide-narrator.fly.dev",
+    "keywords": ["aigp", "governance", "certification", "compliance", "narration"]
+  },
+  {
+    "id": "c002",
+    "title": "Workforce Interaction Evaluator",
+    "description": "Interactive ethical reasoning simulator for workforce AI interactions. Practice real-world scenarios involving AI decision-making, human oversight, and organizational ethics.",
+    "topics": ["Agentic AI", "Governance", "Leadership"],
+    "roles": ["manager", "individual"],
+    "difficulty": "Intermediate",
+    "estimatedTime": "Self-paced",
+    "relatedEpisodes": ["013", "025"],
+    "relatedBooks": [],
+    "status": "coming-soon",
+    "url": null,
+    "keywords": ["interaction", "ethics", "workforce", "evaluation", "oversight"]
+  },
+  {
+    "id": "c003",
+    "title": "Cybersecurity Phishing Escalation Trainer",
+    "description": "Escalating phishing scenario trainer for cybersecurity incident response. Work through progressively sophisticated social engineering attacks with AI-powered feedback.",
+    "topics": ["Cybersecurity", "Risk Management"],
+    "roles": ["individual", "manager"],
+    "difficulty": "Beginner",
+    "estimatedTime": "Self-paced",
+    "relatedEpisodes": ["011", "033"],
+    "relatedBooks": [],
+    "status": "coming-soon",
+    "url": null,
+    "keywords": ["phishing", "cybersecurity", "incident", "response", "social engineering"]
+  },
+  {
+    "id": "c004",
+    "title": "AI Governance Foundations",
+    "description": "Core concepts in AI governance, risk frameworks, and compliance requirements. Covers NIST AI RMF basics, organizational governance structures, and accountability models.",
+    "topics": ["Governance", "Risk Management", "Compliance"],
+    "roles": ["executive", "manager"],
+    "difficulty": "Beginner",
+    "estimatedTime": "3–4 hours",
+    "relatedEpisodes": ["015", "027", "037"],
+    "relatedBooks": ["b001"],
+    "status": "coming-soon",
+    "url": null,
+    "keywords": ["governance", "risk", "compliance", "nist", "accountability"]
+  },
+  {
+    "id": "c005",
+    "title": "Career Resilience in the AI Era",
+    "description": "Practical strategies for protecting and evolving your career as AI transforms the workforce. Identify high-value skills, pivot opportunities, and long-term positioning strategies.",
+    "topics": ["Future of Work", "Human Skills", "Automation"],
+    "roles": ["individual"],
+    "difficulty": "Beginner",
+    "estimatedTime": "2–3 hours",
+    "relatedEpisodes": ["001", "007", "067"],
+    "relatedBooks": ["b004"],
+    "status": "coming-soon",
+    "url": null,
+    "keywords": ["career", "resilience", "skills", "pivot", "positioning"]
+  }
+]

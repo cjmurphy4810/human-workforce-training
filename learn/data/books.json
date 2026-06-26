@@ -1,0 +1,42 @@
+[
+  {
+    "id": "b001",
+    "title": "The Agentic Insider",
+    "description": "A Human Workforce audiobook exploring when AI becomes the threat inside your organization — covering insider threat scenarios, agentic AI risks, and organizational defense strategies.",
+    "topics": ["Agentic AI", "Cybersecurity", "Risk Management"],
+    "roles": ["executive", "manager", "individual"],
+    "link": null,
+    "relatedEpisodes": ["003", "010", "057"],
+    "keywords": ["agentic", "insider", "threat", "cybersecurity", "risk"]
+  },
+  {
+    "id": "b002",
+    "title": "Club Genius",
+    "description": "What extraordinary leaders know that most organizations miss — a Human Workforce audiobook on leadership, AI adoption, and building organizations that outperform in the AI era.",
+    "topics": ["Leadership", "Organizational Design", "Future of Work"],
+    "roles": ["executive", "manager"],
+    "link": null,
+    "relatedEpisodes": ["009"],
+    "keywords": ["leadership", "genius", "organizations", "strategy", "extraordinary"]
+  },
+  {
+    "id": "b003",
+    "title": "Human Disadvantage",
+    "description": "An honest examination of where humans struggle to compete with AI — and how to reframe those disadvantages as strategic opportunities for reinvention and value creation.",
+    "topics": ["Future of Work", "Automation", "Human Skills"],
+    "roles": ["individual", "manager"],
+    "link": null,
+    "relatedEpisodes": ["001", "038"],
+    "keywords": ["disadvantage", "compete", "reinvention", "human", "skills"]
+  },
+  {
+    "id": "b004",
+    "title": "Last Job You'll Ever Hate",
+    "description": "A guide to finding meaningful, resilient work in the AI era — identifying roles and skills that are hardest to automate and most rewarding to pursue long-term.",
+    "topics": ["Future of Work", "Automation", "Human Skills"],
+    "roles": ["individual"],
+    "link": null,
+    "relatedEpisodes": ["007", "067"],
+    "keywords": ["career", "meaningful", "resilient", "automate", "skills"]
+  }
+]
