@@ -100,7 +100,7 @@
           .map(id => data.books.find(b => b.id === id)).filter(Boolean);
         document.getElementById('detail-books').innerHTML = books.length
           ? books.map(b => `
-              <a href="https://www.google.com/search?q=${encodeURIComponent(b.title + ' book')}"
+              <a href="${b.link || `https://www.google.com/search?q=${encodeURIComponent(b.title + ' book')}`}"
                  class="sidebar-item" target="_blank" rel="noopener">📖 ${b.title}</a>`).join('')
           : '<p style="font-size:0.82rem;color:var(--muted)">No books for this path yet.</p>';
 
