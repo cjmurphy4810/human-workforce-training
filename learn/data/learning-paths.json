@@ -100,7 +100,7 @@
       "Build recovery plans for AI system failures"
     ],
     "episodeIds": ["019", "022", "043", "060", "077", "078"],
-    "bookIds": [],
+    "bookIds": ["b005"],
     "courseIds": ["c004"],
     "finalTakeaway": "The question is not if your AI systems will fail — it's whether your organization knows how to respond when they do."
   },

@@ -38,5 +38,15 @@
     "link": null,
     "relatedEpisodes": ["007", "067"],
     "keywords": ["career", "meaningful", "resilient", "automate", "skills"]
+  },
+  {
+    "id": "b005",
+    "title": "Operative Fortitude",
+    "description": "A Human Workforce audiobook on mitigating risk through business continuity — covering the four pillars of resilience (leadership, technology, stakeholder engagement, continuous improvement) and how low-code automation platforms like Appian streamline continuity planning and response.",
+    "topics": ["Business Continuity", "Operational Resilience", "Risk Management"],
+    "roles": ["executive", "manager"],
+    "link": "https://audio.com/zachary-djimas",
+    "relatedEpisodes": [],
+    "keywords": ["resilience", "continuity", "risk", "automation", "leadership", "fortitude"]
   }
 ]
